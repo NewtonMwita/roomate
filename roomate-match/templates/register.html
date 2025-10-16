@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Register - Roommate Match{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .auth-container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    color: #fff;
+  }
+
+  .auth-container h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .auth-container input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+  }
+
+  .auth-container input::placeholder {
+    color: #aaa;
+  }
+
+  .auth-container button {
+    width: 100%;
+    padding: 12px;
+    background: #10b981;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .auth-container button:hover {
+    background: #059669;
+    transform: translateY(-2px);
+  }
+
+  .auth-container p {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .auth-container a {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .auth-container a:hover {
+    text-decoration: underline;
+  }
+
+  .flash-message {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .flash-message.success { background-color: rgba(16,185,129,0.6); }
+  .flash-message.danger { background-color: rgba(239,68,68,0.6); }
+  .flash-message.info { background-color: rgba(59,130,246,0.6); }
+</style>
+
+<div class="auth-container">
+  <h2>Create Account</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('register') }}">
+    <input type="text" name="username" placeholder="Enter Username" required>
+    <input type="email" name="email" placeholder="Enter Email" required>
+    <input type="password" name="password" placeholder="Enter Password" required>
+    <button type="submit">Register</button>
+  </form>
+
+  <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}All Profiles{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(135deg, #74ABE2, #5563DE);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .profiles-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 0.5s ease;
+  }
+
+  .profiles-header {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .profiles-header h2 {
+    color: #333;
+    font-weight: 600;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .profile-card {
+    background: #f8f9ff;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .profile-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .profile-card h3 {
+    margin: 0 0 5px;
+    color: #2d2d2d;
+  }
+
+  .profile-card p {
+    font-size: 14px;
+    margin: 4px 0;
+    color: #555;
+  }
+
+  .btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: #5563DE;
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    background: #3744b5;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="profiles-container">
+  <div class="profiles-header">
+    <h2>👥 All Roommate Profiles</h2>
+    <p>Browse through available roommates and view their full details.</p>
+  </div>
+
+  {% if profiles %}
+  <div class="profile-grid">
+    {% for profile in profiles %}
+    <div class="profile-card">
+      <h3>{{ profile.username or 'Unnamed User' }}</h3>
+      <p><strong>Location:</strong> {{ profile.location or 'Not provided' }}</p>
+      <p><strong>Budget:</strong> {{ profile.budget or 'Not provided' }}</p>
+      <p><strong>Cleanliness:</strong> {{ profile.cleanliness or 'Not provided' }}</p>
+      <p><strong>About:</strong> {{ profile.about or 'No info yet' }}</p>
+      <a href="{{ url_for('view_profile', user_id=profile.user_id) }}" class="btn">👁 View Profile</a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="text-align:center; color:#444;">No profiles found yet.</p>
+  {% endif %}
+
+  <div style="text-align:center; margin-top:20px;">
+    <a href="{{ url_for('dashboard') }}" class="btn">← Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

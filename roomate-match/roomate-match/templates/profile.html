@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h3>My Profile</h3>
+  <p><strong>About:</strong> {{ profile.about or "Not set" }}</p>
+  <p><strong>Location:</strong> {{ profile.location or "Not set" }}</p>
+  <p><strong>Budget:</strong> {{ profile.budget or "Not set" }}</p>
+  <p><strong>Cleanliness:</strong> {{ profile.cleanliness or "Not set" }}</p>
+  <p><strong>Sleep Schedule:</strong> {{ profile.sleep_schedule or "Not set" }}</p>
+  <p><strong>Study Habits:</strong> {{ profile.study_habits or "Not set" }}</p>
+  <p><strong>Languages:</strong> {{ profile.languages|join(", ") if profile.languages else "Not set" }}</p>
+  <a href="{{ url_for('edit_profile') }}" class="btn btn-primary">Edit Profile</a>
+</div>
+{% endblock %}

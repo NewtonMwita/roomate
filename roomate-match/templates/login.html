@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Login - Roommate Match{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .auth-box {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    transition: 0.4s ease;
+  }
+
+  .auth-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .auth-box h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #fff;
+  }
+
+  .auth-box input {
+    width: 100%;
+    padding: 13px 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+
+  .auth-box input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .auth-box button {
+    width: 100%;
+    padding: 13px;
+    background: #00c896;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+  }
+
+  .auth-box button:hover {
+    background: #00a87d;
+    transform: scale(1.03);
+  }
+
+  .auth-box p {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #e0e0e0;
+  }
+
+  .auth-box a {
+    color: #fcd34d;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .auth-box a:hover {
+    text-decoration: underline;
+  }
+
+  .alert {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+</style>
+
+<div class="auth-box">
+  <h2>Welcome Back</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('login') }}">
+    <input type="email" name="email" placeholder="Enter Email" required>
+    <input type="password" name="password" placeholder="Enter Password" required>
+    <button type="submit">Login</button>
+</form>
+
+
+  <p>Don’t have an account? <a href="{{ url_for('register') }}">Create one</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile - RoomMatch{% endblock %}
+
+{% block content %}
+<div class="edit-profile-container">
+  <div class="edit-profile-box">
+    <h2>Edit Your Profile</h2>
+
+    <form method="POST">
+      <label>About You</label>
+      <textarea name="about" placeholder="Tell something about yourself...">{{ profile.about or "" }}</textarea>
+
+      <label>Location</label>
+      <input type="text" name="location" placeholder="Enter your location" value="{{ profile.location or '' }}">
+
+      <label>Budget</label>
+      <input type="text" name="budget" placeholder="e.g. 15000 KES/month" value="{{ profile.budget or '' }}">
+
+      <label>Cleanliness</label>
+      <select name="cleanliness">
+        <option value="">-- Select --</option>
+        <option value="Very Clean" {% if profile.cleanliness == "Very Clean" %}selected{% endif %}>Very Clean</option>
+        <option value="Moderate" {% if profile.cleanliness == "Moderate" %}selected{% endif %}>Moderate</option>
+        <option value="Messy" {% if profile.cleanliness == "Messy" %}selected{% endif %}>Messy</option>
+      </select>
+
+      <label>Sleep Schedule</label>
+      <select name="sleep_schedule">
+        <option value="">-- Select --</option>
+        <option value="Early Bird" {% if profile.sleep_schedule == "Early Bird" %}selected{% endif %}>Early Bird</option>
+        <option value="Night Owl" {% if profile.sleep_schedule == "Night Owl" %}selected{% endif %}>Night Owl</option>
+      </select>
+
+      <label>Likes Pets?</label>
+      <select name="likes_pets">
+        <option value="">-- Select --</option>
+        <option value="Yes" {% if profile.likes_pets == "Yes" %}selected{% endif %}>Yes</option>
+        <option value="No" {% if profile.likes_pets == "No" %}selected{% endif %}>No</option>
+      </select>
+
+      <label>Smokes?</label>
+      <select name="smokes">
+        <option value="">-- Select --</option>
+        <option value="Yes" {% if profile.smokes == "Yes" %}selected{% endif %}>Yes</option>
+        <option value="No" {% if profile.smokes == "No" %}selected{% endif %}>No</option>
+      </select>
+
+      <label>Preferred Gender</label>
+      <select name="preferred_gender">
+        <option value="">-- Select --</option>
+        <option value="Male" {% if profile.preferred_gender == "Male" %}selected{% endif %}>Male</option>
+        <option value="Female" {% if profile.preferred_gender == "Female" %}selected{% endif %}>Female</option>
+        <option value="Any" {% if profile.preferred_gender == "Any" %}selected{% endif %}>Any</option>
+      </select>
+
+      <label>Noise Tolerance</label>
+      <select name="noise_tolerance">
+        <option value="">-- Select --</option>
+        <option value="Low" {% if profile.noise_tolerance == "Low" %}selected{% endif %}>Low</option>
+        <option value="Medium" {% if profile.noise_tolerance == "Medium" %}selected{% endif %}>Medium</option>
+        <option value="High" {% if profile.noise_tolerance == "High" %}selected{% endif %}>High</option>
+      </select>
+
+      <label>Languages (comma-separated)</label>
+      <input type="text" name="languages" placeholder="e.g. English, Swahili" value="{{ ', '.join(profile.languages or []) }}">
+
+      <div class="form-buttons">
+        <a href="{{ url_for('dashboard') }}" class="cancel-btn">Cancel</a>
+        <button type="submit" class="save-btn">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+/* ---------- Container ---------- */
+.edit-profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 85vh;
+  background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+  padding: 40px 0;
+}
+
+/* ---------- Box ---------- */
+.edit-profile-box {
+  background: #fff;
+  padding: 30px 40px;
+  width: 100%;
+  max-width: 550px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+.edit-profile-box:hover {
+  transform: translateY(-5px);
+}
+
+/* ---------- Title ---------- */
+.edit-profile-box h2 {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+  background: none;
+
+}
+
+/* Gradient title only in browsers that support it */
+@supports ( -webkit-background-clip: text ) or ( background-clip: text ) {
+  .edit-profile-box h2 {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  @supports ( -webkit-text-fill-color: transparent ) {
+    .edit-profile-box h2 {
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+/* ---------- Form ---------- */
+form label {
+  display: block;
+  font-weight: 600;
+  margin-top: 14px;
+  color: #333;
+}
+
+form input, form textarea, form select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+form input:focus, form textarea:focus, form select:focus {
+  border-color: #6a11cb;
+  outline: none;
+  box-shadow: 0 0 6px rgba(106,17,203,0.3);
+}
+
+/* ---------- Buttons ---------- */
+.form-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+  align-items: center;
+}
+
+.cancel-btn {
+  color: #6a11cb;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.cancel-btn:hover { color: #2575fc; }
+
+.save-btn {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.save-btn:hover {
+  opacity: 0.9;
+}
+</style>
+{% endblock %}

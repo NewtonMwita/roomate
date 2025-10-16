@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 60px auto;
+    background: #fff;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+  }
+
+  .profile-card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  }
+
+  .btn-custom {
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .btn-custom:hover {
+    opacity: 0.9;
+  }
+</style>
+
+<div class="container">
+  <h2 class="text-center mb-4">🔍 Find a Roommate</h2>
+
+  {% if matches %}
+    {% for user in matches %}
+      <div class="profile-card">
+        <h4>{{ user.username }}</h4>
+        <p><strong>📍 Location:</strong> {{ user.location }}</p>
+        <p><strong>💰 Budget:</strong> {{ user.budget }}</p>
+        <p><strong>🧹 Cleanliness:</strong> {{ user.cleanliness }}</p>
+        <form action="{{ url_for('view_profile', user_id=user['_id']) }}" method="get">
+          <button type="submit" class="btn-custom">View Profile</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No suitable matches found at the moment. Try adjusting your preferences.</p>
+  {% endif %}
+</div>
+{% endblock %}
